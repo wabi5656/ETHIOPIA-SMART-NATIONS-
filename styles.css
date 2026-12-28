@@ -128,3 +128,84 @@ footer {
     height: 60px;
   }
 }
+
+
+/* Clickable ESNX workspaces */
+[hidden] { display: none !important; }
+.module-card {
+  width: 100%;
+  min-height: 190px;
+  text-align: left;
+  color: #172b3a;
+  background: #fff;
+  border: 1px solid #dce7ef;
+  border-radius: 16px;
+  padding: 22px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #18334b0a;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.module-card:hover, .module-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #1680a5;
+  box-shadow: 0 10px 24px #18334b18;
+  outline: 2px solid #1680a5;
+  outline-offset: 2px;
+}
+.module-card span { color: #1680a5; font-weight: 800; }
+.module-card h3 { margin: 12px 0 5px; font-size: 21px; }
+.module-card p { color: #5c6e7d; font-weight: 400; }
+.module-card b { color: #0d6688; font-size: 14px; }
+.workspace {
+  background: white;
+  border: 1px solid #dce7ef;
+  border-radius: 18px;
+  padding: clamp(18px, 4vw, 30px);
+  margin: 22px 0;
+  box-shadow: 0 8px 28px #18334b0d;
+}
+.workspace-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.workspace h2 { margin: 22px 0 8px; font-size: clamp(24px, 4vw, 32px); }
+.secondary {
+  background: #eaf2f7;
+  color: #123b5d;
+  cursor: pointer;
+}
+.workspace-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.workspace-link {
+  min-height: 58px;
+  text-align: left;
+  background: #f3f7fa;
+  color: #123b5d;
+  border: 1px solid #dce7ef;
+  cursor: pointer;
+}
+.workspace-link:hover, .workspace-link:focus-visible {
+  background: #e5f3f8;
+  outline: 2px solid #1680a5;
+}
+.workspace-note, .feature-panel {
+  background: #f5f8fb;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 18px;
+}
+.workspace-note p, .feature-panel p { color: #536879; }
+.feature-panel { border-left: 4px solid #1680a5; }
+.feature-panel h3 { margin-top: 0; }
+.feature-status { font-size: 14px; font-weight: 700; }
+@media (max-width: 560px) {
+  .workspace-head { align-items: flex-start; }
+  .module-card { min-height: 0; }
+}
