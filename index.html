@@ -20,21 +20,31 @@
     </div>
   </header>
   <main>
-    <section class="welcome">
+    <section class="welcome" id="homeView">
       <p class="eyebrow">WELCOME</p>
       <h2>Building a smarter, more connected Ethiopia</h2>
-      <p>Explore the ESNX concept platform. This starter website is a front-end demonstration and does not yet connect to government databases or identity services.</p>
+      <p>Choose a platform area below. Each card opens its own workspace. This first release provides working navigation and demonstration screens; protected accounts, shared online data and official integrations require a secure backend and authorization.</p>
       <button id="installButton" hidden>Install app</button>
     </section>
-    <section class="grid" aria-label="Platform areas">
-      <article><span>01</span><h3>Education</h3><p>Digital learning and education-service concepts.</p></article>
-      <article><span>02</span><h3>Identity</h3><p>Secure identity-service concepts, subject to official authorization.</p></article>
-      <article><span>03</span><h3>Governance</h3><p>Connected and accountable public-service concepts.</p></article>
-      <article><span>04</span><h3>Innovation</h3><p>Technology, skills and innovation for the future.</p></article>
+    <section class="grid" id="moduleGrid" aria-label="Platform areas">
+      <button class="module-card" type="button" data-module="education"><span>01</span><h3>Education</h3><p>Schools, students, teachers, attendance and academic records.</p><b>Open workspace →</b></button>
+      <button class="module-card" type="button" data-module="identity"><span>02</span><h3>Identity</h3><p>Identity-service concepts and authorized verification workflows.</p><b>Open workspace →</b></button>
+      <button class="module-card" type="button" data-module="governance"><span>03</span><h3>Governance</h3><p>Public-service directories, requests and accountability concepts.</p><b>Open workspace →</b></button>
+      <button class="module-card" type="button" data-module="innovation"><span>04</span><h3>Innovation</h3><p>Digital skills, technology projects and innovation resources.</p><b>Open workspace →</b></button>
+    </section>
+    <section id="moduleWorkspace" class="workspace" hidden aria-live="polite">
+      <div class="workspace-head">
+        <button id="backHome" class="secondary" type="button">← Back to home</button>
+        <span class="eyebrow">ESNX WORKSPACE</span>
+      </div>
+      <h2 id="workspaceTitle"></h2>
+      <p id="workspaceDescription"></p>
+      <div id="workspaceLinks" class="workspace-links"></div>
+      <div class="workspace-note"><strong>Development status</strong><p id="workspaceStatus">This is a demonstration workspace. Live records and cross-device synchronization are not enabled yet.</p></div>
     </section>
     <section class="notice">
-      <strong>Prototype notice</strong>
-      <p>This is an initial installable website only. Login, databases, APIs, Fayda integration and live public services are not included.</p>
+      <strong>Prototype and safety notice</strong>
+      <p>Do not enter real identity numbers, passwords, student records or financial details here. This front-end demonstration is not connected to government databases, Fayda, banks or live public services.</p>
     </section>
   </main>
   <footer>Concept author: Barsiisaa Mitiku Mamo Nagari · ETHIOPIA SMART NATIONS X</footer>
