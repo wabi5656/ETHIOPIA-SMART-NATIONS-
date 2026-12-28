@@ -1,4 +1,4 @@
-const CACHE_NAME = "esnx-cache-v2";
+const CACHE_NAME = "esnx-cache-v3";
 
 const FILES_TO_CACHE = [
   "./",
@@ -8,23 +8,31 @@ const FILES_TO_CACHE = [
   "./manifest.webmanifest"
 ];
 
+// Install Service Worker
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(FILES_TO_CACHE);
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await Promise.all(
+        FILES_TO_CACHE.map((file) =>
+          cache.add(file).catch((error) => {
+            console.warn("Cache file skipped:", file, error);
+          })
+        )
+      );
     })
   );
 
   self.skipWaiting();
 });
 
+// Activate Service Worker
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
+    caches.keys().then((cacheNames) =>
       Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+        cacheNames
+          .filter((name) => name !== CACHE_NAME)
+          .map((name) => caches.delete(name))
       )
     )
   );
@@ -32,8 +40,11 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Fetch files
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
+  if (event.request.method !== "GET") {
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
